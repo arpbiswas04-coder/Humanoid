@@ -4,7 +4,11 @@ How far can a simulated humanoid get with a reward signal and no demonstration o
 
 **The best balance came at 600,000 steps.** That policy stayed upright for the full 15 seconds in 14 of 20 trials. A second run with revised rewards produced the longest average forward displacement at 800,000 steps. Both policies outperformed their respective million-step endpoints on average return.
 
-[Watch the 600K vs 1M comparison](showcase/21-final-600k-vs-1m.mp4) · [Watch the tuned 800K comparison](showcase/tuned-800k.mp4) · [All 31 videos](#video-gallery) · [Run locally](#run-locally)
+**Watch the robot learn** · Untrained, 100K and 500K steps, side by side
+
+https://github.com/user-attachments/assets/dc7fff3b-b392-4147-b416-2e35d0bda753
+
+[Video gallery](#video-gallery) · [Head-to-head comparisons](#head-to-head-comparisons) · [Run locally](#run-locally)
 
 ![Mean upright time, forward displacement and return by checkpoint for the original and tuned policies](results/evaluation.png)
 
@@ -81,43 +85,200 @@ Both branches use the unmodified environment for evaluation. Compare the evaluat
 
 ## Video gallery
 
-Each link opens a recorded MP4 in the repository. Use **View raw** or download the clip if GitHub shows a file page. Each comparison shares a starting pose across panels. Early clips use slow motion. Later clips show elapsed balance time and signed displacement, freezing a panel when its trial ends. A clip illustrates one trial and can differ considerably from the 20-trial average.
+Expand a group and press play. Each panel starts from the same pose. Early clips run in slow motion. Later clips freeze a panel when its trial ends. These are individual trials, so the ranking in a video can differ from the 20-trial averages above.
 
-### From the first fall to 500K
+[Watch the opening comparison](#teaching-a-humanoid-to-walk) · [Browse all 31 MP4 files](showcase/)
 
-1. [First 3,000 steps](showcase/01-first-3000-steps.mp4)
-2. [Untrained vs 25K vs 50K vs 75K](showcase/02-untrained-to-75k.mp4)
-3. [Untrained vs 75K vs 100K](showcase/03-untrained-75k-100k.mp4)
-4. [Untrained vs 100K vs 150K](showcase/04-untrained-100k-150k.mp4)
-5. [Longest 150K evaluation trial](showcase/05-150k-longest-trial.mp4)
-6. [100K vs 150K vs 350K](showcase/06-100k-150k-350k.mp4)
-7. [350K vs 400K vs 450K](showcase/07-350k-400k-450k.mp4)
-8. [100K vs 400K vs 500K](showcase/08-100k-400k-500k.mp4)
-9. [Untrained vs 100K vs 500K](showcase/09-untrained-100k-500k.mp4)
-10. [100K vs 350K vs 500K](showcase/10-100k-350k-500k.mp4)
+<details>
+<summary>First attempts · 0 to 100K</summary>
 
-### Original run and retraining
+**The first 3,000 steps**
 
-The original clips show 100K, 500K and the milestone. The tuned clips show the original 600K policy, the original milestone and the tuned milestone. Both series use seed 117. Retraining begins at 600K.
+https://github.com/user-attachments/assets/c951002d-6029-475e-839d-c9b85d260f61
 
-| Milestone | Original | Tuned |
-| --- | --- | --- |
-| 550K | [Watch original](showcase/11-100k-500k-550k.mp4) | — |
-| 600K | [Watch original](showcase/12-100k-500k-600k.mp4) | — |
-| 650K | [Watch original](showcase/13-100k-500k-650k.mp4) | [Watch tuned](showcase/tuned-650k.mp4) |
-| 700K | [Watch original](showcase/14-100k-500k-700k.mp4) | [Watch tuned](showcase/tuned-700k.mp4) |
-| 750K | [Watch original](showcase/15-100k-500k-750k.mp4) | [Watch tuned](showcase/tuned-750k.mp4) |
-| 800K | [Watch original](showcase/16-100k-500k-800k.mp4) | [Watch tuned](showcase/tuned-800k.mp4) |
-| 850K | [Watch original](showcase/17-100k-500k-850k.mp4) | [Watch tuned](showcase/tuned-850k.mp4) |
-| 900K | [Watch original](showcase/18-100k-500k-900k.mp4) | [Watch tuned](showcase/tuned-900k.mp4) |
-| 950K | [Watch original](showcase/19-100k-500k-950k.mp4) | [Watch tuned](showcase/tuned-950k.mp4) |
-| 1000K | [Watch original](showcase/20-100k-500k-1000k.mp4) | [Watch tuned](showcase/tuned-1000k.mp4) |
+**Untrained, 25K, 50K and 75K**
+
+https://github.com/user-attachments/assets/3d674ab2-3700-4248-971e-9289a17aa6d8
+
+**Untrained, 75K and 100K**
+
+https://github.com/user-attachments/assets/980ad2ea-a1d9-4499-b6d3-1b41ea40f2e8
+
+</details>
+
+<details>
+<summary>Learning to balance · 100K to 500K</summary>
+
+**Untrained, 100K and 150K**
+
+https://github.com/user-attachments/assets/aab13bb0-aaee-4583-8a86-3e28bbeb74e1
+
+**Longest 150K evaluation trial**
+
+https://github.com/user-attachments/assets/b1b310b1-fc0d-48de-b2b8-e261614e4d41
+
+**100K, 150K and 350K**
+
+https://github.com/user-attachments/assets/a62395f6-fe7f-44ef-9bfa-f5551b55e578
+
+**350K, 400K and 450K**
+
+https://github.com/user-attachments/assets/f3d57337-01af-4922-87db-b3386f22074f
+
+**100K, 400K and 500K**
+
+https://github.com/user-attachments/assets/9cadc909-4de8-4fd0-bdfb-bfa8dd5384c4
+
+**100K, 350K and 500K**
+
+https://github.com/user-attachments/assets/7895879c-5ca4-4681-afd1-89c30573c9bd
+
+</details>
 
 ### Head-to-head comparisons
 
-- [600K vs 750K vs 800K](showcase/compare-600k-750k-800k.mp4)
-- [600K vs 900K vs 950K](showcase/compare-600k-900k-950k.mp4)
-- [600K vs 1M final comparison](showcase/21-final-600k-vs-1m.mp4)
+**How does the best checkpoint compare with the final one?** In this trial the 600K policy stays upright for all 15 seconds. The 1M policy falls after 1.49 seconds.
+
+https://github.com/user-attachments/assets/4e6d27bd-75b1-4ee7-9fae-266908e03427
+
+<details>
+<summary>Compare the 600K policy with four later checkpoints</summary>
+
+**600K, 750K and 800K**
+
+https://github.com/user-attachments/assets/399b46d0-4a91-44c5-b7a3-0d7022479124
+
+**600K, 900K and 950K**
+
+https://github.com/user-attachments/assets/b143328a-16c9-4ed4-bdc2-0fd24579d683
+
+</details>
+
+### Original run and retraining
+
+The original videos compare 100K, 500K and the selected milestone. The tuned videos compare the 600K baseline with both versions of that milestone. All use the same initial pose from seed 117.
+
+<details>
+<summary>550K · Original run</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/b476dc30-baef-4e44-8d49-89a0df59422f
+
+</details>
+
+<details>
+<summary>600K · Original run</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/ff60c4a5-49c7-4add-a571-26f304989bc9
+
+</details>
+
+<details>
+<summary>650K · Original and tuned runs</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/96a63294-b490-415a-8cfc-f8c39ce70937
+
+**Retraining from 600K**
+
+https://github.com/user-attachments/assets/af142a9f-7075-44a2-a775-9a9be013974d
+
+</details>
+
+<details>
+<summary>700K · Original and tuned runs</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/8bd76943-339f-40fd-b3da-aa9fe80489b7
+
+**Retraining from 600K**
+
+https://github.com/user-attachments/assets/c91be6d4-b3e3-4946-9b60-e6b5165d1810
+
+</details>
+
+<details>
+<summary>750K · Original and tuned runs</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/b303f40f-58ef-4626-bb4e-f7081d6cf5cf
+
+**Retraining from 600K**
+
+https://github.com/user-attachments/assets/a3d63782-3c9a-4313-b356-0042f160926c
+
+</details>
+
+<details>
+<summary>800K · Original and tuned runs</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/5b1ba987-998e-441c-bb95-42e470ed269f
+
+**Retraining from 600K**
+
+https://github.com/user-attachments/assets/ca00317e-beb5-4174-88ce-33767e9c3fce
+
+</details>
+
+<details>
+<summary>850K · Original and tuned runs</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/7973600f-2b3a-4474-b729-0b428b5c9c3c
+
+**Retraining from 600K**
+
+https://github.com/user-attachments/assets/c51883a4-74d5-4853-aae2-0f9b2962a4a6
+
+</details>
+
+<details>
+<summary>900K · Original and tuned runs</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/c21441e9-57fc-4726-8117-f5508489becd
+
+**Retraining from 600K**
+
+https://github.com/user-attachments/assets/c89fb100-51df-4228-a21e-c87073c4e7e1
+
+</details>
+
+<details>
+<summary>950K · Original and tuned runs</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/de4ed694-0904-4204-aeef-d3269bbad562
+
+**Retraining from 600K**
+
+https://github.com/user-attachments/assets/35d427c0-92d6-4d29-a00e-04ef0cf48d20
+
+</details>
+
+<details>
+<summary>1M · Original and tuned runs</summary>
+
+**Original training**
+
+https://github.com/user-attachments/assets/57a830d7-2ea1-49cf-ada7-09f32bc26311
+
+**Retraining from 600K**
+
+https://github.com/user-attachments/assets/2a4c76f1-0cb2-4d10-900f-b699c6369993
+
+</details>
 
 ## Run locally
 
